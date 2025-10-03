@@ -1,39 +1,759 @@
 <!DOCTYPE html>
 <html lang="lt">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pirmakursio atmintinė</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VU MIF pirmakursio atmintinė</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
-    <header>
-      <div>
-        <ul class="nav-links" style="color: whitesmoke">
-          <li>
-            <a href="https://www.vu.lt/">Vilniaus universiteto puslapis</a>
-          </li>
-          <li>
-            <a href="https://www.mif.vu.lt/"
-              >Matematikos ir informatikos fakulteto puslapis</a
-            >
-          </li>
-          <li>Bendrabutis</li>
-          <li>Patalpos</li>
-          <li><a href="https://www.vusa.lt/lt">Studentų atstovybė</a></li>
-          <li>Integracijos savaitė</li>
-        </ul>
-      </div>
+    <!-- Žvaigždės -->
+    <div class="stars-blink" aria-hidden="true">
+      <span class="small"></span><span class="small"></span
+      ><span class="big"></span> <span class="small"></span
+      ><span class="big"></span><span class="small"></span>
+      <span class="small"></span><span class="big"></span
+      ><span class="small"></span> <span class="big"></span
+      ><span class="small"></span><span class="small"></span>
+      <span class="big"></span><span class="small"></span
+      ><span class="small"></span> <span class="big"></span
+      ><span class="small"></span><span class="big"></span>
+    </div>
+
+    <!-- Meteoritai -->
+    <div class="meteors" aria-hidden="true">
+      <span></span><span></span><span></span><span></span> <span></span
+      ><span></span><span></span><span></span>
+    </div>
+
+    <div class="rocket" aria-hidden="true">
+      <div class="engine"></div>
+      <div class="flame"></div>
+    </div>
+    <div class="satellite" aria-hidden="true"></div>
+
+    <header class="hero">
+      <h1 class="title">Vilniaus universiteto MIF pirmakursio atmintinė</h1>
+      <p class="subtitle">Kosminė pradžia MIF bendruomenėje</p>
     </header>
-    <h1>
-      <span style="color: whitesmoke"
-        >Sveikinu įstojus į Vilniaus universiteto Matematios ir informatikos
-        fakultetą!</span
+
+    <main class="wrapper">
+      <!-- Filtravimo radio -->
+      <input
+        type="radio"
+        id="f-all"
+        name="filter"
+        class="filter-toggle"
+        checked
+      />
+      <input
+        type="radio"
+        id="f-renginiai"
+        name="filter"
+        class="filter-toggle"
+      />
+      <input type="radio" id="f-studijos" name="filter" class="filter-toggle" />
+      <input type="radio" id="f-miestas" name="filter" class="filter-toggle" />
+      <input type="radio" id="f-pagalba" name="filter" class="filter-toggle" />
+
+      <!-- Filtrų baras -->
+      <div class="filters" role="tablist" aria-label="Filtruoti korteles">
+        <label for="f-all" role="tab" aria-controls="grid">Visi</label>
+        <label for="f-renginiai" role="tab" aria-controls="grid"
+          >Renginiai</label
+        >
+        <label for="f-studijos" role="tab" aria-controls="grid">Studijos</label>
+        <label for="f-miestas" role="tab" aria-controls="grid">Miestas</label>
+        <label for="f-pagalba" role="tab" aria-controls="grid">Pagalba</label>
+      </div>
+
+      <!-- PLANETOS -->
+      <section
+        id="grid"
+        class="grid"
+        aria-label="Naudingos nuorodos pirmakursiams"
       >
-    </h1>
-    <h3>
-      Ši svetainė skirta padėti jums lengviau prisitaikyti prie universiteto
-      gyvenimo.
-    </h3>
+        <!-- 1 -->
+        <article class="card" data-cat="renginiai">
+          <input
+            id="flip1"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span>VU SA MIF pirmakursių stovykla</span>
+              </div>
+              <div class="card-face card-back">
+                <h4>VU SA MIF pirmakursių stovykla</h4>
+                <p>
+                  Geriausias startas universitete - susipažink su fakulteto
+                  bendruomene VU SA MIF pirmakursių stovykloje!
+                </p>
+                <a
+                  href="https://www.vusa.lt/lt/kalendorius/2025/08/22/vu-mif-pirmakursiu-stovykla-25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Prisijunk dabar →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip1"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card" data-cat="renginiai">
+          <input
+            id="flip2"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span>Rugsėjo pirmosios eisena</span>
+              </div>
+              <div class="card-face card-back">
+                <h4>Rugsėjo 1-osios eisena</h4>
+                <p>
+                  Kasmet rugsėjo 1 d. vyksta tradicinė VU bendruomenės eisena
+                  nuo LR Seimo iki VU Didžiojo kiemo.
+                </p>
+                <a
+                  href="https://www.studentauk.vu.lt/renginiai/rugsejo-1-eisena"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Renginio detalės →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip2"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card" data-cat="renginiai">
+          <input
+            id="flip3"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span>Integracijos savaitė</span>
+              </div>
+              <div class="card-face card-back">
+                <h3>Integracijos savaitė</h3>
+                <p>
+                  Rugsėjo 2–6 d. VU organizuojama integracijos savaitė
+                  #StudentAUK.
+                </p>
+                <a
+                  href="https://www.ff.vu.lt/mokslo-ir-studiju-naujienos/829-vu-pirmakursiu-integracijos-savaite-studentauk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Integracijos savaitė →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip3"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card" data-cat="pagalba">
+          <input
+            id="flip4"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front"><span>VU MIF</span></div>
+              <div class="card-face card-back">
+                <h3>VU MIF</h3>
+                <p>Fakulteto naujienos, tvarkaraščiai ir kontaktai.</p>
+                <a
+                  href="https://mif.vu.lt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >MIF svetainė →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip4"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card" data-cat="pagalba">
+          <input
+            id="flip5"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front"><span>VU SA MIF</span></div>
+              <div class="card-face card-back">
+                <h3>VU SA MIF</h3>
+                <p>
+                  Studentų atstovybė: renginiai, mentorystė, pagalba studijų
+                  klausimais.
+                </p>
+                <a
+                  href="https://mif.vusa.lt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >VU SA MIF kanalai →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip5"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card" data-cat="studijos pagalba">
+          <input
+            id="flip6"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front"><span>Studijos</span></div>
+              <div class="card-face card-back">
+                <h3>Studijos</h3>
+                <p>Pagrindinės sistemos: tvarkaraščiai, VU paštas, studijos.</p>
+                <ul>
+                  <li>
+                    <a
+                      href="https://tvarkarasciai.vu.lt/mif/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Tvarkaraščiai</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.vu.lt/it/paslaugos/elektroninis-pastas/apie-vu-el-pasta"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >VU el. paštas</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://vu.lt/studijos/studentams"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Studentams</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip6"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card" data-cat="pagalba">
+          <input
+            id="flip7"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front"><span>Bendrabučiai</span></div>
+              <div class="card-face card-back">
+                <h3>Bendrabučiai</h3>
+                <p>
+                  Pagrindinė informacija apie bendrabučius, stojantiems 2025
+                  metais.
+                </p>
+                <a
+                  href="https://www.vusa.lt/lt/bendrabuciai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Apie bendrabučius →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip7"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card" data-cat="miestas">
+          <input
+            id="flip8"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <span>Vilniaus miestas</span>
+              </div>
+              <div class="card-face card-back">
+                <h3>Vilniaus miestas</h3>
+                <p>
+                  Transportas, kultūra, kavinės, bibliotekos – pirmakursiui
+                  svarbios vietos mieste.
+                </p>
+                <ul>
+                  <li>
+                    <a
+                      href="https://www.stops.lt/vilnius"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Viešasis transportas</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="https://vilnius.lt"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Vilniaus portalas</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip8"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card" data-cat="pagalba">
+          <input
+            id="flip9"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front"><span>DUK</span></div>
+              <div class="card-face card-back">
+                <h3>Dažniausiai užduodami klausimai</h3>
+                <p>
+                  Kur rasti tvarkaraštį? Kaip gauti pažymą? Kam rašyti dėl
+                  studijų?
+                </p>
+                <a href="duk.html">Žiūrėti DUK šiame saite →</a>
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip9"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 10: nuotrauka -->
+        <article class="card" data-cat="renginiai">
+          <input
+            id="flip10"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front has-photo">
+                <img
+                  class="planet-img"
+                  src="images/r1.jpg"
+                  alt="VU rugsėjo 1-osios eisena – bendruomenės procesija"
+                  loading="lazy"
+                />
+                <span class="sr-only">Rugsėjo 1-osios eisena</span>
+              </div>
+              <div class="card-face card-back">
+                <h3>Rugsėjo 1-osios eisena</h3>
+                <p>
+                  Tradicinė VU bendruomenės eisena nuo LR Seimo iki VU Didžiojo
+                  kiemo.
+                </p>
+                <a
+                  href="https://www.studentauk.vu.lt/renginiai/rugsejo-1-eisena"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Renginio detalės →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip10"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 11: nuotrauka -->
+        <article class="card" data-cat="renginiai">
+          <input
+            id="flip11"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front has-photo">
+                <img
+                  class="planet-img"
+                  src="images/stovykla.jpg"
+                  alt="VU SA MIF pirmakursių stovykla – bendruomenės akimirka"
+                  loading="lazy"
+                />
+                <span class="sr-only">VU SA MIF pirmakursių stovykla</span>
+              </div>
+              <div class="card-face card-back">
+                <h3>VU SA MIF pirmakursių stovykla</h3>
+                <p>
+                  Geriausias startas – susipažink su MIF bendruomene pirmakursių
+                  stovykloje!
+                </p>
+                <a
+                  href="https://www.vusa.lt/lt/kalendorius/2025/08/22/vu-mif-pirmakursiu-stovykla-25"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Prisijunk dabar →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip11"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+
+        <!-- 12: nuotrauka -->
+        <article class="card" data-cat="renginiai">
+          <input
+            id="flip12"
+            class="flip-toggle"
+            type="checkbox"
+            aria-label="Atversti kortelę"
+          />
+          <div class="card-float">
+            <div class="card-inner">
+              <div class="card-face card-front has-photo">
+                <img
+                  class="planet-img"
+                  src="images/adastra.jpg"
+                  alt="Ad Astra renginys – MIF bendruomenės scena"
+                  loading="lazy"
+                />
+                <span class="sr-only">Ad Astra</span>
+              </div>
+              <div class="card-face card-back">
+                <h3>Ad Astra</h3>
+                <p>
+                  Tradicinis MIF renginys, telkiantis bendruomenę ir įkvepiantis
+                  startui.
+                </p>
+                <a
+                  href="https://mif.vu.lt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Daugiau apie MIF →</a
+                >
+              </div>
+            </div>
+            <label
+              class="card-overlay"
+              for="flip12"
+              aria-label="Atverti/uždaryti"
+            ></label>
+          </div>
+        </article>
+      </section>
+
+      <!-- Kontaktų lentelės -->
+      <section class="extra" aria-labelledby="pap-info">
+        <h2 id="pap-info">Kontaktai</h2>
+
+        <!-- VU SA MIF -->
+        <div class="table-wrap">
+          <table class="info-table info-sa">
+            <caption>
+              VU SA MIF – studentų kontaktai
+            </caption>
+            <colgroup>
+              <col />
+              <col />
+              <col />
+              <col />
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Asmuo / Skiltis</th>
+                <th>Pareigos</th>
+                <th>El. paštas</th>
+                <th>Tel.</th>
+                <th>Nuoroda</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Asmuo / Skiltis">VU SA MIF</td>
+                <td data-label="Pareigos">Bendras el. paštas</td>
+                <td data-label="El. paštas">
+                  <a href="mailto:info@mif.vusa.lt">info@mif.vusa.lt</a>
+                </td>
+                <td data-label="Tel.">—</td>
+                <td data-label="Nuoroda">
+                  <a
+                    href="https://mif.vusa.lt/lt/kontaktai/koordinatoriai"
+                    target="_blank"
+                    rel="noopener"
+                    >Koordinatoriai</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo / Skiltis">Atstovų koordinatorius</td>
+                <td data-label="Pareigos">Studentų atstovų koord.</td>
+                <td data-label="El. paštas">
+                  <a href="mailto:atstovai@mif.vusa.lt">atstovai@mif.vusa.lt</a>
+                </td>
+                <td data-label="Tel.">+370 602 82898</td>
+                <td data-label="Nuoroda">
+                  <a
+                    href="https://mif.vusa.lt/lt/kontaktai/koordinatoriai"
+                    target="_blank"
+                    rel="noopener"
+                    >Visi kontaktai</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- VU MIF Studijų skyrius -->
+        <div class="table-wrap">
+          <table class="info-table info-stud">
+            <caption>
+              VU MIF – Studijų skyrius
+            </caption>
+            <colgroup>
+              <col />
+              <col />
+              <col />
+              <col />
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th>Asmuo</th>
+                <th>Pareigos</th>
+                <th>El. paštas</th>
+                <th>Tel.</th>
+                <th>Vieta / Kab.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Asmuo">Studijų skyrius</td>
+                <td data-label="Pareigos">Bendrieji klausimai</td>
+                <td data-label="El. paštas">
+                  <a href="mailto:studijos@mif.vu.lt">studijos@mif.vu.lt</a>
+                </td>
+                <td data-label="Tel.">+370 5 219 3055</td>
+                <td data-label="Vieta / Kab.">Naugarduko g. 24</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Aistė Grikietė</td>
+                <td data-label="Pareigos">Studijų vadovė</td>
+                <td data-label="El. paštas">
+                  <a href="mailto:aiste.grikiete@mif.vu.lt"
+                    >aiste.grikiete@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 3053</td>
+                <td data-label="Vieta / Kab.">Naugarduko g. 24, 122B</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Daiva Kaukėnienė</td>
+                <td data-label="Pareigos">
+                  Studijų administratorė (auditorijos, tvarkaraščiai)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:daiva.kaukeniene@mif.vu.lt"
+                    >daiva.kaukeniene@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 3056</td>
+                <td data-label="Vieta / Kab.">Naugarduko g. 24, 104</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Julija Kod</td>
+                <td data-label="Pareigos">
+                  Studijų administratorė (konsultacijos, pažymos, prašymai)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:julija.kod@mif.vu.lt">julija.kod@mif.vu.lt</a>
+                </td>
+                <td data-label="Tel.">+370 5 219 3055</td>
+                <td data-label="Vieta / Kab.">Naugarduko g. 24, 106</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Justina Krauledaitė</td>
+                <td data-label="Pareigos">
+                  Tarptautinių studijų koordinatorė (mainai, praktikos)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:justina.krauledaite@mif.vu.lt"
+                    >justina.krauledaite@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 5028</td>
+                <td data-label="Vieta / Kab.">Didlaukio g. 47, 208</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Vytautas Karpauskas</td>
+                <td data-label="Pareigos">
+                  Tarptautinių studijų koordinatorius (užsienio studentai)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:vytautas.karpauskas@mif.vu.lt"
+                    >vytautas.karpauskas@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 5048</td>
+                <td data-label="Vieta / Kab.">Didlaukio g. 47, 208</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Julija Kurilova</td>
+                <td data-label="Pareigos">
+                  Studijų administratorė (Bioinformatika, Programų sistemos)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:julija.kurilova@mif.vu.lt"
+                    >julija.kurilova@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 5026</td>
+                <td data-label="Vieta / Kab.">Didlaukio g. 47, 205</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Laima Paliulionienė</td>
+                <td data-label="Pareigos">
+                  Studijų administratorė (ISI, individualūs planai)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:laima.paliulioniene@mif.vu.lt"
+                    >laima.paliulioniene@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 210 9307</td>
+                <td data-label="Vieta / Kab.">Naugarduko g. 24, 122B</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Alina Šataitytė-Borysevičienė</td>
+                <td data-label="Pareigos">
+                  Studijų administratorė (praktikos, priėmimas, įmokos,
+                  gretutinės/papildomos)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:alina.sataityte@mif.vu.lt"
+                    >alina.sataityte@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 5027</td>
+                <td data-label="Vieta / Kab.">Naugarduko g. 24, 108</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Rūta Šlaustienė</td>
+                <td data-label="Pareigos">
+                  Studijų administratorė (Matematikos kryptys)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:ruta.slaustiene@mif.vu.lt"
+                    >ruta.slaustiene@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 3088</td>
+                <td data-label="Vieta / Kab.">Naugarduko g. 24, 104</td>
+              </tr>
+              <tr>
+                <td data-label="Asmuo">Rugilė Valkauskaitė</td>
+                <td data-label="Pareigos">
+                  Studijų administratorė (IT, Komp. modeliavimas, Informatika)
+                </td>
+                <td data-label="El. paštas">
+                  <a href="mailto:rugile.valkauskaite@mif.vu.lt"
+                    >rugile.valkauskaite@mif.vu.lt</a
+                  >
+                </td>
+                <td data-label="Tel.">+370 5 219 5047</td>
+                <td data-label="Vieta / Kab.">Didlaukio g. 47, 205</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 VU MIF pirmakursio atmintinė</p>
+    </footer>
   </body>
 </html>

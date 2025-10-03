@@ -1,78 +1,1050 @@
-body {
-  height: 100vh;
-  margin: 0;
-  background: linear-gradient(
-    270deg,
-    #f62525,
-    #da04f6,
-    #5f1ff6,
-    #28e3d7,
-    #12d754,
-    #a8f12d,
-    #f6f104,
-    #f62525
-  );
-  background-size: 800% 800%;
-  animation: gradientMove 8s ease infinite;
+:root {
+  --radius: 50%;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --chip-bg-active: rgba(255, 255, 255, 0.18);
+  --chip-border: rgba(255, 255, 255, 0.25);
 }
 
-@keyframes gradientMove {
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fonas */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(
+    120deg,
+    #000000,
+    #2d149f,
+    #020258,
+    #12022e,
+    #1a0136,
+    #3a016c
+  );
+  background-size: 300% 300%;
+  animation: bgShift 20s infinite alternate;
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #fff;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Žvaigždės */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-repeat: repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+body::before {
+  background-image: radial-gradient(
+      2px 2px at 20px 30px,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 200px 150px,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 400px 300px,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 600px 500px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 800px 700px,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 1000px 900px,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    );
+  background-size: 600px 600px;
+  animation: starsMove 80s linear infinite;
+}
+body::after {
+  background-image: radial-gradient(
+      2px 2px at 100px 80px,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 300px 250px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 500px 400px,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 700px 600px,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(
+      2px 2px at 900px 750px,
+      rgba(255, 255, 255, 0.9),
+      transparent
+    ),
+    radial-gradient(
+      1.5px 1.5px at 1100px 950px,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    );
+  background-size: 800px 800px;
+  animation: starsMove 160s linear infinite reverse;
+}
+
+/* Meteoritai */
+.meteors {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.meteors span {
+  position: absolute;
+  top: -150px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent);
+  opacity: 0.8;
+  transform: rotate(45deg);
+  animation: meteor 12s linear infinite;
+}
+.meteors span:nth-child(1) {
+  left: 15%;
+  width: 2px;
+  height: 60px;
+  animation-delay: 2s;
+}
+.meteors span:nth-child(2) {
+  left: 35%;
+  width: 3px;
+  height: 100px;
+  animation-delay: 6s;
+}
+.meteors span:nth-child(3) {
+  left: 55%;
+  width: 4px;
+  height: 120px;
+  animation-delay: 10s;
+}
+.meteors span:nth-child(4) {
+  left: 75%;
+  width: 2px;
+  height: 70px;
+  animation-delay: 14s;
+}
+.meteors span:nth-child(5) {
+  left: 90%;
+  width: 5px;
+  height: 150px;
+  animation-delay: 4s;
+}
+.meteors span:nth-child(6) {
+  left: 10%;
+  width: 3px;
+  height: 80px;
+  animation-delay: 12s;
+}
+.meteors span:nth-child(7) {
+  left: 45%;
+  width: 2px;
+  height: 50px;
+  animation-delay: 18s;
+}
+.meteors span:nth-child(8) {
+  left: 70%;
+  width: 4px;
+  height: 130px;
+  animation-delay: 20s;
+}
+.meteors span:nth-child(odd) {
+  animation-duration: 18s;
+}
+.meteors span:nth-child(even) {
+  animation-duration: 10s;
+}
+@keyframes meteor {
   0% {
-    background-position: 0% 50%;
+    transform: translateY(-100px) translateX(0) rotate(45deg);
+    opacity: 0;
   }
-  50% {
-    background-position: 100% 50%;
+  10% {
+    opacity: 1;
   }
   100% {
+    transform: translateY(1000px) translateX(-1000px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 4.5rem 1rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: floatIn 0.9s forwards;
+}
+.subtitle {
+  font-size: 1.5rem;
+  margin: 0.25rem 0 0;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp 0.9s 0.3s forwards;
+}
+
+/* Wrapper */
+.wrapper {
+  width: min(1100px, 95vw);
+  margin: 12px auto 4rem;
+  position: relative;
+  z-index: 1;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+/* --- FILTRAI --- */
+.filter-toggle {
+  position: absolute;
+  left: -9999px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  justify-content: center;
+  align-items: center;
+  margin: 0.75rem auto 1.25rem;
+}
+.filters label {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.filters label:hover {
+  transform: translateY(-1px);
+}
+
+#f-all:checked ~ .filters label[for="f-all"],
+#f-renginiai:checked ~ .filters label[for="f-renginiai"],
+#f-studijos:checked ~ .filters label[for="f-studijos"],
+#f-miestas:checked ~ .filters label[for="f-miestas"],
+#f-pagalba:checked ~ .filters label[for="f-pagalba"] {
+  background: var(--chip-bg-active);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Grid + filtravimas */
+.grid {
+  display: grid;
+  gap: 5rem 6rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  justify-items: center;
+}
+#f-renginiai:checked ~ .grid .card:not([data-cat~="renginiai"]) {
+  display: none;
+}
+#f-studijos:checked ~ .grid .card:not([data-cat~="studijos"]) {
+  display: none;
+}
+#f-miestas:checked ~ .grid .card:not([data-cat~="miestas"]) {
+  display: none;
+}
+#f-pagalba:checked ~ .grid .card:not([data-cat~="pagalba"]) {
+  display: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 3.5rem 2.5rem;
+  }
+}
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem 1.25rem;
+  }
+  .card-inner,
+  .card-overlay {
+    width: 200px;
+    height: 200px;
+  }
+  .card-front::before {
+    width: 260px;
+    height: 100px;
+  }
+}
+
+/* Planetos / kortelės */
+.card {
+  perspective: 1200px;
+  border-radius: 50%;
+  overflow: visible;
+  position: relative;
+  margin-top: 40px; /* šiek tiek nuleista pagal pageidavimą */
+}
+
+/* Flip be JS */
+.flip-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.card-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 230px;
+  height: 230px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 3;
+  background: transparent;
+}
+.flip-toggle:checked ~ .card-float .card-inner {
+  transform: rotateY(180deg);
+}
+.flip-toggle:checked ~ .card-float .card-overlay {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  top: 8px;
+  left: auto;
+  right: 8px;
+  transform: none;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(2px);
+  display: block;
+  z-index: 4;
+}
+.flip-toggle:checked ~ .card-float .card-overlay::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card-inner {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  box-shadow: var(--shadow);
+  color: #fff;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+.card-front {
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.6rem;
+  background-size: 200% 200%;
+  animation: planetPulse 12s ease-in-out infinite;
+}
+.card-back {
+  transform: rotateY(180deg);
+  background: #1f2937;
+  color: #f1f5f9;
+  border-radius: 50%;
+  padding: 1rem;
+}
+.card-back h3,
+.card-back h4 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+.card-back p {
+  font-size: 0.85rem;
+  margin: 0.5rem 0 1rem;
+  color: #cbd5e1;
+}
+.card-back a {
+  font-weight: bold;
+  color: #38bdf8;
+  text-decoration: none;
+}
+.card-back a:hover {
+  text-decoration: underline;
+}
+
+/* Planetų spalvos */
+.card:nth-child(1) .card-front {
+  background: radial-gradient(circle at 30% 30%, #528dec, #02224d);
+}
+.card:nth-child(2) .card-front {
+  background: radial-gradient(circle at 30% 30%, #f381ba, #ff0084);
+}
+.card:nth-child(3) .card-front {
+  background: radial-gradient(circle at 30% 30%, #2df42d, #024d13);
+}
+.card:nth-child(4) .card-front {
+  background: radial-gradient(circle at 30% 30%, #dee821, #b12c03);
+}
+.card:nth-child(5) .card-front {
+  background: radial-gradient(circle at 30% 30%, #b797ff, #2b2267);
+}
+.card:nth-child(6) .card-front {
+  background: radial-gradient(circle at 30% 30%, #f69b9b, #cc0303);
+}
+.card:nth-child(7) .card-front {
+  background: radial-gradient(circle at 30% 30%, #71ffee, #009b96);
+}
+.card:nth-child(8) .card-front {
+  background: radial-gradient(circle at 30% 30%, #818cf8, #0517b3);
+}
+.card:nth-child(9) .card-front {
+  background: radial-gradient(circle at 30% 30%, #f2ff68, #1eb300);
+}
+
+/* Kosminis išmėtymas */
+.card:nth-child(1) {
+  transform: translate(-10px, -10px) rotate(-2deg) scale(1.05);
+}
+.card:nth-child(2) {
+  transform: translate(25px, 15px) rotate(2deg) scale(0.97);
+}
+.card:nth-child(3) {
+  transform: translate(-20px, 20px) rotate(-1deg) scale(1.1);
+}
+.card:nth-child(4) {
+  transform: translate(15px, -15px) rotate(3deg) scale(0.95);
+}
+.card:nth-child(5) {
+  transform: translate(-25px, -10px) rotate(1deg) scale(1.07);
+}
+.card:nth-child(6) {
+  transform: translate(30px, 20px) rotate(-2deg) scale(0.93);
+}
+.card:nth-child(7) {
+  transform: translate(-5px, 15px) rotate(2deg) scale(1.12);
+}
+.card:nth-child(8) {
+  transform: translate(-5px, -10px) rotate(-1deg) scale(0.9);
+}
+.card:nth-child(9) {
+  transform: translate(20px, 10px) rotate(2deg) scale(1.04);
+}
+
+/* Glow */
+.card:nth-child(1):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(59, 130, 246, 0.7);
+}
+.card:nth-child(2):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(241, 114, 177, 0.7);
+}
+.card:nth-child(3):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(16, 185, 129, 0.7);
+}
+.card:nth-child(4):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(245, 158, 11, 0.7);
+}
+.card:nth-child(5):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(159, 128, 231, 0.7);
+}
+.card:nth-child(6):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(230, 119, 119, 0.7);
+}
+.card:nth-child(7):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(12, 245, 218, 0.7);
+}
+.card:nth-child(8):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(129, 140, 248, 0.7);
+}
+.card:nth-child(9):hover .card-inner {
+  box-shadow: 0 0 30px 8px rgba(255, 159, 67, 0.7);
+}
+
+/* Žiedai */
+.card-front::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 120px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  animation: rotateRing 20s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+.card:nth-child(1) .card-front::before {
+  border-color: rgba(98, 158, 255, 0.65);
+  box-shadow: 0 0 15px rgba(0, 98, 255, 0.5);
+}
+.card:nth-child(2) .card-front::before {
+  border-color: rgb(241, 114, 177);
+  box-shadow: 0 0 15px rgba(255, 0, 128, 0.5);
+}
+.card:nth-child(3) .card-front::before {
+  border-color: rgba(0, 255, 0, 0.5);
+  box-shadow: 0 0 25px 10px rgba(0, 172, 0, 0.34);
+}
+.card:nth-child(4) .card-front::before {
+  border-color: rgba(222, 232, 33, 0.6);
+  box-shadow: 0 0 15px rgba(222, 232, 33, 0.5);
+}
+.card:nth-child(5) .card-front::before {
+  border-color: rgba(159, 128, 231, 0.6);
+  box-shadow: 0 0 15px rgba(159, 128, 231, 0.5);
+}
+.card:nth-child(6) .card-front::before {
+  border-color: rgba(230, 119, 119, 0.6);
+  box-shadow: 0 0 15px rgba(230, 119, 119, 0.5);
+}
+.card:nth-child(7) .card-front::before {
+  border-color: rgba(12, 245, 218, 0.6);
+  box-shadow: 0 0 15px rgba(12, 245, 218, 0.5);
+}
+.card:nth-child(8) .card-front::before {
+  border-color: rgba(129, 140, 248, 0.6);
+  box-shadow: 0 0 15px rgba(129, 140, 248, 0.5);
+}
+.card:nth-child(9) .card-front::before {
+  border-color: rgba(255, 159, 67, 0.6);
+  box-shadow: 0 0 15px rgba(255, 159, 67, 0.5);
+}
+
+/* Nuotraukų „planetos“ */
+.card-front.has-photo {
+  background: none;
+  padding: 0;
+  overflow: hidden;
+}
+.planet-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  filter: saturate(1.05) contrast(1.05);
+  transition: transform 0.6s ease;
+}
+.card:hover .planet-img {
+  transform: scale(1.04);
+}
+.card-front.has-photo::before {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* LENTELĖS */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1.25rem;
+  padding-right: 6px;
+}
+
+/* TABLE: nebekerpa turinio ir nelaužo per siaurus fiksuotus stulpelius */
+.info-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  /* svarbu: nebekerpa turinio */
+  overflow: visible; /* BUVO: hidden */
+  box-sizing: border-box;
+  table-layout: auto; /* BUVO gal fixed – paliekam auto, kad stulpeliai kvėpuotų */
+}
+
+.info-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.info-table thead th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+.info-table th:last-child,
+.info-table td:last-child {
+  border-right: none;
+}
+.info-table tbody td {
+  padding: 0.75rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.info-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.info-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+.info-table a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+.info-table a:hover {
+  text-decoration: underline;
+}
+.info-table tbody td:nth-child(4) {
+  white-space: nowrap;
+}
+
+/* LENTELIŲ „kortelizacija“ ≤720px */
+@media (max-width: 720px) {
+  .info-table thead {
+    display: none;
+  }
+  .info-table,
+  .info-table tbody,
+  .info-table tr,
+  .info-table td {
+    display: block;
+    width: 100%;
+  }
+  .info-table tbody tr {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .info-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .info-table tbody td {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: none;
+    padding: 0.6rem 0.9rem;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .info-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #e5e7eb;
+    flex: 0 0 44%;
+    padding-right: 0.5rem;
+  }
+  .info-table caption {
+    padding: 0.65rem 0.9rem;
+  }
+}
+
+/* Kolonų pločiai be inline atributų */
+.info-table.info-sa col:nth-child(1) {
+  width: 24%;
+}
+.info-table.info-sa col:nth-child(2) {
+  width: 28%;
+}
+.info-table.info-sa col:nth-child(3) {
+  width: 26%;
+}
+.info-table.info-sa col:nth-child(4) {
+  width: 12%;
+}
+.info-table.info-sa col:nth-child(5) {
+  width: 10%;
+}
+
+.info-table.info-stud col:nth-child(1) {
+  width: 23%;
+}
+.info-table.info-stud col:nth-child(2) {
+  width: 27%;
+}
+.info-table.info-stud col:nth-child(3) {
+  width: 26%;
+}
+.info-table.info-stud col:nth-child(4) {
+  width: 12%;
+}
+.info-table.info-stud col:nth-child(5) {
+  width: 9%;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* Animacijos */
+@keyframes rotateRing {
+  from {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+@keyframes planetPulse {
+  0% {
+    background-size: 100% 100%;
+  }
+  50% {
+    background-size: 120% 120%;
+  }
+  100% {
+    background-size: 100% 100%;
+  }
+}
+@keyframes bgShift {
+  from {
     background-position: 0% 50%;
   }
-}
-
-body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  /* margin: 0;
-  padding: 0;
-  background-color: #f4f4f4; */
-}
-
-@keyframes a {
   to {
-    transform: scale(3);
+    background-position: 100% 50%;
+  }
+}
+@keyframes floatIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes starsMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 1000px 1000px;
+  }
+}
+@keyframes blinkStar {
+  from {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+@keyframes rocketFlyReverse {
+  from {
+    transform: translate(0, 0) rotate(20deg);
+  }
+  to {
+    transform: translate(-120vw, -45vh) rotate(20deg);
+  }
+}
+@keyframes flameFlicker {
+  from {
+    transform: translateX(-50%) scaleY(0.9);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateX(-50%) scaleY(1.1);
+    opacity: 1;
   }
 }
 
-header {
-  background-color: #000000;
-  color: white;
-  padding: 20px 0;
-  text-align: right;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+/* Dekorai */
+.stars-blink span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: blinkStar 2s infinite alternate;
+  opacity: 0.7;
+}
+.stars-blink span.small {
+  width: 2px;
+  height: 2px;
+  animation-duration: 1.5s;
+}
+.stars-blink span.big {
+  width: 3px;
+  height: 3px;
+  animation-duration: 3s;
+}
+.stars-blink span:nth-child(3n) {
+  animation-delay: 0.5s;
+}
+.stars-blink span:nth-child(4n) {
+  animation-delay: 1s;
+}
+.stars-blink span:nth-child(5n) {
+  animation-delay: 1.5s;
+}
+.stars-blink span:nth-child(7n) {
+  animation-delay: 2s;
+}
+.stars-blink span:nth-child(9n) {
+  animation-delay: 2.5s;
 }
 
-h1 {
-  animation: a 2s linear infinite;
+.space-objects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
 }
-
-.nav-links {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  text-align: right;
-  color: whitesmoke;
+.satellite {
+  position: absolute;
+  top: 20%;
+  left: -60px;
+  width: 40px;
+  height: 20px;
+  background: linear-gradient(to bottom, silver, gray);
+  border-radius: 4px;
+  animation: satelliteMove 60s linear infinite;
+  box-shadow: 60px 0 0 10px rgba(100, 150, 255, 0.5),
+    -60px 0 0 10px rgba(100, 150, 255, 0.5);
 }
-
-@media (max-width: 600px) {
-  .nav-links {
-    flex-direction: column;
-    gap: 10px;
+.satellite::before,
+.satellite::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 10px;
+  background: #fff;
+  transform: translateX(-50%);
+}
+.satellite::before {
+  top: -10px;
+}
+.satellite::after {
+  bottom: -10px;
+}
+@keyframes satelliteMove {
+  from {
+    transform: translateX(0) rotate(0);
+  }
+  to {
+    transform: translateX(120vw) rotate(360deg);
   }
 }
-.nav-links a {
-  color: whitesmoke;
-  text-decoration: none; /* jei nori nuimti pabraukimą */
+
+.rocket {
+  position: absolute;
+  bottom: 4%;
+  right: -80px;
+  width: 28px;
+  height: 60px;
+  background: #fff;
+  border-radius: 50% 50% 12px 12px;
+  animation: rocketFlyReverse 90s linear infinite;
+  z-index: 0;
+  overflow: visible;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+.rocket::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-bottom: 20px solid red;
+  z-index: 2;
+}
+.rocket::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #000;
+  border-radius: 50%;
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.6);
+  z-index: 3;
+}
+.rocket .engine {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 10px;
+  background: gray;
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  z-index: 1;
+}
+.rocket .flame {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 34px;
+  background: radial-gradient(circle, yellow 10%, orange 50%, red 100%);
+  border-radius: 50%;
+  animation: flameFlicker 0.25s infinite alternate;
+  filter: blur(1px);
+  box-shadow: 0 0 25px rgba(255, 100, 0, 0.9);
+  z-index: 0;
 }
 
-.nav-links a:hover {
-  color: #0044ff; /* pavyzdžiui, užvedus pele – auksinė */
+/* Švelniai pastumiam kairėn siauresniuose ekranuose */
+@media (max-width: 980px) {
+  .wrapper {
+    padding-left: 12px;
+    padding-right: 4px;
+  }
+  .table-wrap {
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Mobilus lentelės išdėstymas: visa informacija laikosi kairėje ir gražiai laužosi */
+@media (max-width: 720px) {
+  .info-table thead {
+    display: none;
+  }
+  .info-table,
+  .info-table tbody,
+  .info-table tr,
+  .info-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .info-table tbody tr {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .info-table tbody td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start; /* BUVO: space-between — stumdavo į dešinę */
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border-right: none;
+    border-bottom: none;
+    background: rgba(255, 255, 255, 0.03);
+    text-align: left; /* ir paprastam tekstui */
+  }
+
+  .info-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #e5e7eb;
+    flex: 0 0 42%;
+    max-width: 42%;
+    padding-right: 0.5rem;
+  }
+
+  /* Antrajai „kolonelei“ (nuorodoms, span, div) leidžiam užimti likusią plotį ir laužytis */
+  .info-table tbody td > a,
+  .info-table tbody td > span,
+  .info-table tbody td > div {
+    flex: 1 1 58%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: left;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    padding-top: 2.5rem;
+  }
+  .grid {
+    gap: 3rem 2rem;
+  }
 }
